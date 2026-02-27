@@ -4,10 +4,7 @@ const app = express();
 app.use(express.json());
 
 app.get("/ping", (req, res) => {
-    res.json({
-        message: "Hello ESP32 🚀",
-        time: new Date()
-    });
+    res.json({ message: "Hello ESP32 🚀" });
 });
 
 app.post("/data", (req, res) => {
@@ -15,6 +12,9 @@ app.post("/data", (req, res) => {
     res.json({ status: "Data received successfully" });
 });
 
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
+// 🔥 IMPORTANT LINE
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });
